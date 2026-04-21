@@ -10,15 +10,16 @@ The script `1_linear_regression.py` performs the following tasks:
 
 * **Input**: Two images are required for the calibration process:
 
-  * **Reference Image (A)**: A stable image with consistent nighttime light values.
-  * **Target Image (B)**: An image that needs to be radiometrically corrected (e.g., Yangwang-1 and SDGSAT-1).
+  * /Data/input/yw20231012_train.tif: Reference Image (Yangwang-1)
+  * /Data/input/SDG20230914_train.tif: Target Image (SDGSAT-1)
 * **Process**:
 
   * Background values are handled for both images.
   * A linear regression model is iteratively fitted to the data.
 * **Output**: The output is the set of parameters derived from the linear regression model that will be used for the radiometric correction of the target image.
+  * /Data/output/param.csv: Linear regression parameters for radiometric correction.
 
-> **Note**: The reference image and the target image should be manually cropped from stable urban areas or islands with consistent nighttime light values to ensure effective calibration.
+> **Note**: The input images should be manually cropped from stable urban areas or islands with consistent nighttime light values to ensure effective calibration.
 
 ### 2. Image Restoration (`2_restore_img.py`)
 
@@ -26,10 +27,11 @@ The script `2_restore_img.py` is responsible for applying the parameters obtaine
 
 * **Input**:
 
-  * The full reference image (A) and the target image (B).
-  * The linear regression parameters derived from `1_linear_regression.py`.
+  * /Data/input/SDG20230914_resample_clip.tif: The full target image (SDGSAT-1) to be corrected
+  * /Data/output/param.csv: The linear regression parameters derived from 1_linear_regression.py
 * **Process**: The script applies the radiometric correction to the entire target image using the fitted parameters.
 * **Output**: The corrected version of image B, denoted as B'.
+  * /Data/output/SDGSAT_Yin_simulated.tif: Radiometrically corrected full image
 
 ## Project Structure
 
@@ -40,6 +42,15 @@ The repository contains the following files:
 2_restore_img.py              # Applies the calibration to the target image.
 README.md                    # Project documentation (this file).
 ```
+
+Data/
+├── input/
+│   ├── yw20231012_train.tif
+│   ├── SDG20230914_train.tif
+│   └── SDG20230914_resample_clip.tif
+├── output/
+│   ├── param.csv
+│   └── SDGSAT_Yin_simulated.tif
 
 ## Requirements
 
